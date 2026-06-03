@@ -22,8 +22,9 @@ _LOG_CSV    = os.path.join(_LOG_DIR, 'inspection_log.csv')
 
 
 def _is_cloud() -> bool:
-    """Return True if Google Sheets credentials are available via st.secrets."""
+    """Return True if Google Sheets credentials are available via st.secrets AND gspread is installed."""
     try:
+        import gspread  # noqa: F401 — check gspread is available before claiming cloud mode
         import streamlit as st
         return "gcp_service_account" in st.secrets and "GSHEET_URL" in st.secrets
     except Exception:

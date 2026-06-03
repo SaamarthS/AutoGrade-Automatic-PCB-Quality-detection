@@ -30,6 +30,7 @@ GRADE_THRESHOLDS = {
     'A': 90,
     'B': 75,
     'C': 60,
+    'D': 45,   # added D tier
 }
 
 def load_model(model_path='best.pt'):
@@ -129,6 +130,8 @@ def grade_pcb(image_path, model, conf=0.45, iou=0.4):
         grade = 'B'
     elif score >= GRADE_THRESHOLDS['C']:
         grade = 'C'
+    elif score >= GRADE_THRESHOLDS['D']:
+        grade = 'D'
     else:
         grade = 'Reject'
 

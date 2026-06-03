@@ -116,6 +116,7 @@ def _extract_json(text: str) -> dict:
       - Trailing commas before } or ]
       - Single-quoted strings
       - Truncated responses — closes open brackets/braces automatically
+      - Mid-string truncation — strips last incomplete defect object
     """
     if not text:
         raise ValueError("Empty response from model")
@@ -147,10 +148,34 @@ def _extract_json(text: str) -> dict:
     except json.JSONDecodeError:
         pass
 
-    # 6. Truncation repair: count open brackets/braces and close them
+    # 6. Mid-string truncation recovery:
+    #    If the response was cut off inside a string value (e.g. inside a description),
+    #    find the last complete object by locating the last closing brace + bracket
+    #    that yields valid JSON for the defects array.
+    last_complete = candidate
+    # Try stripping from the last incomplete '{' in the defects array
+    # Find the last '}' that closes a complete defect object
+    last_close = candidate.rfind('},')
+    if last_close == -1:
+        last_close = candidate.rfind('}')
+    if last_close != -1:
+        # Try cutting after the last complete object
+        truncated = candidate[:last_close + 1]
+        # Apply fixes and try to close open brackets
+        truncated = re.sub(r',\s*([\]}])', r'\1', truncated)
+        try:
+            return json.loads(truncated + ']}')
+        except json.JSONDecodeError:
+            pass
+        try:
+            return json.loads(truncated + '}]}')
+        except json.JSONDecodeError:
+            pass
+
+    # 7. Truncation repair: count open brackets/braces and close them
     #    Walk through char by char, track depth for { and [
     #    If we reach the end with unclosed scopes, append the right closers.
-    in_string  = False
+    in_string   = False
     escape_next = False
     stack = []   # each entry is '{' or '['
     for ch in candidate:
@@ -373,7 +398,7 @@ def detect_solder_defects(image_path: str, img_w: int, img_h: int,
     ]
 
     try:
-        content, model_used = _try_models(messages, max_tokens=3000, temperature=0.0)
+        content, model_used = _try_models(messages, max_tokens=4096, temperature=0.0)
         data = _extract_json(content)
         raw_defects = data.get('defects', [])
         if not isinstance(raw_defects, list):

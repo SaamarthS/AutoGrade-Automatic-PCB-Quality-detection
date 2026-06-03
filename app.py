@@ -45,57 +45,67 @@ if 'light_mode' not in st.session_state:
 # class swap on <body> (data-theme) switches the whole UI.
 st.markdown("""
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
   /* ── TOKEN DEFINITIONS ── */
   :root, [data-theme="dark"] {
-    --bg-page:        #0d1117;
-    --bg-surface:     #161b22;
-    --bg-surface2:    #1c2128;
-    --bg-input:       #161b22;
-    --border:         #30363d;
-    --text-primary:   #e6edf3;
-    --text-secondary: #8b949e;
-    --text-muted:     #6e7681;
-    --accent:         #58a6ff;
-    --accent-hover:   #79c0ff;
-    --success:        #3fb950;
-    --warning:        #e3b341;
-    --danger:         #f85149;
-    --tab-active-bg:  #0d1117;
-    --sidebar-bg:     #161b22;
-    --hr-color:       #30363d;
-    --badge-A-bg:     #0d4429; --badge-A-fg: #3fb950; --badge-A-border: #3fb950;
-    --badge-B-bg:     #2d2a00; --badge-B-fg: #e3b341; --badge-B-border: #e3b341;
-    --badge-C-bg:     #2d1a00; --badge-C-fg: #f0883e; --badge-C-border: #f0883e;
-    --badge-R-bg:     #3d0000; --badge-R-fg: #f85149; --badge-R-border: #f85149;
-    --verdict-border: #58a6ff;
-    --metric-value:   #58a6ff;
+    --bg-page:        #0a0c10;
+    --bg-surface:     #10141c;
+    --bg-surface2:    #171c26;
+    --bg-elevated:    #1e2436;
+    --bg-input:       #10141c;
+    --border:         #1e2430;
+    --border-strong:  #2d3548;
+    --text-primary:   #dce3f0;
+    --text-secondary: #7a8799;
+    --text-muted:     #4a5568;
+    --text-label:     #5a6880;
+    --accent:         #3b82f6;
+    --accent-dim:     rgba(59,130,246,0.10);
+    --accent-hover:   #60a5fa;
+    --success:        #22c55e;
+    --warning:        #f59e0b;
+    --danger:         #ef4444;
+    --tab-active-bg:  #0a0c10;
+    --sidebar-bg:     #0d1018;
+    --hr-color:       #1a2030;
+    --metric-value:   #dce3f0;
+
+    --badge-A-bg:     rgba(34,197,94,0.07);  --badge-A-fg: #4ade80;  --badge-A-border: rgba(74,222,128,0.22);
+    --badge-B-bg:     rgba(245,158,11,0.07); --badge-B-fg: #fbbf24;  --badge-B-border: rgba(251,191,36,0.22);
+    --badge-C-bg:     rgba(249,115,22,0.07); --badge-C-fg: #fb923c;  --badge-C-border: rgba(251,146,60,0.22);
+    --badge-D-bg:     rgba(239,68,68,0.07);  --badge-D-fg: #f87171;  --badge-D-border: rgba(248,113,113,0.22);
+    --badge-R-bg:     rgba(220,38,38,0.10);  --badge-R-fg: #ef4444;  --badge-R-border: rgba(239,68,68,0.32);
   }
 
   [data-theme="light"] {
-    --bg-page:        #f5f7fa;
+    --bg-page:        #f2f4f8;
     --bg-surface:     #ffffff;
-    --bg-surface2:    #eef1f6;
+    --bg-surface2:    #edf0f5;
+    --bg-elevated:    #e4e8f0;
     --bg-input:       #ffffff;
-    --border:         #d0d7de;
-    --text-primary:   #1a1f2e;
-    --text-secondary: #57606a;
-    --text-muted:     #8c959f;
-    --accent:         #0969da;
-    --accent-hover:   #0860ca;
-    --success:        #1a7f37;
-    --warning:        #9a6700;
-    --danger:         #cf222e;
-    --tab-active-bg:  #f5f7fa;
-    --sidebar-bg:     #ffffff;
-    --hr-color:       #d0d7de;
-    --badge-A-bg:     #dafbe1; --badge-A-fg: #1a7f37; --badge-A-border: #2da44e;
-    --badge-B-bg:     #fff8c5; --badge-B-fg: #9a6700; --badge-B-border: #d4a72c;
-    --badge-C-bg:     #fff1e5; --badge-C-fg: #bc4c00; --badge-C-border: #e16f24;
-    --badge-R-bg:     #ffebe9; --badge-R-fg: #cf222e; --badge-R-border: #f85149;
-    --verdict-border: #0969da;
-    --metric-value:   #0969da;
+    --border:         #dce1ea;
+    --border-strong:  #c2c9d6;
+    --text-primary:   #0f1623;
+    --text-secondary: #4b5563;
+    --text-muted:     #9ca3af;
+    --text-label:     #6b7280;
+    --accent:         #2563eb;
+    --accent-dim:     rgba(37,99,235,0.08);
+    --accent-hover:   #1d4ed8;
+    --success:        #16a34a;
+    --warning:        #d97706;
+    --danger:         #dc2626;
+    --tab-active-bg:  #f2f4f8;
+    --sidebar-bg:     #f8f9fc;
+    --hr-color:       #e0e4ed;
+    --metric-value:   #0f1623;
+
+    --badge-A-bg:     rgba(22,163,74,0.08);  --badge-A-fg: #15803d;  --badge-A-border: rgba(21,128,61,0.28);
+    --badge-B-bg:     rgba(217,119,6,0.08);  --badge-B-fg: #b45309;  --badge-B-border: rgba(180,83,9,0.28);
+    --badge-C-bg:     rgba(234,88,12,0.08);  --badge-C-fg: #c2410c;  --badge-C-border: rgba(194,65,12,0.28);
+    --badge-D-bg:     rgba(220,38,38,0.08);  --badge-D-fg: #b91c1c;  --badge-D-border: rgba(185,28,28,0.28);
+    --badge-R-bg:     rgba(185,28,28,0.10);  --badge-R-fg: #991b1b;  --badge-R-border: rgba(153,27,27,0.38);
   }
 
   /* ── BASE RESETS ── */
@@ -106,9 +116,9 @@ st.markdown("""
   }
 
   /* ── TYPOGRAPHY ── */
-  h1 { color: var(--accent) !important; letter-spacing: -1px; font-weight: 800 !important; }
-  h2, h3, h4, h5 { color: var(--text-primary) !important; font-weight: 700 !important; }
-  p, li, span, label, div { font-family: 'Inter', sans-serif !important; }
+  h1 { color: var(--text-primary) !important; letter-spacing: -0.5px; font-weight: 700 !important; }
+  h2, h3, h4, h5 { color: var(--text-primary) !important; font-weight: 600 !important; }
+  p, li, span, label, div { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important; }
 
   /* ── SIDEBAR ── */
   [data-testid="stSidebar"],
@@ -117,7 +127,14 @@ st.markdown("""
     border-right: 1px solid var(--border) !important;
   }
   [data-testid="stSidebar"] * { color: var(--text-primary) !important; }
-  [data-testid="stSidebar"] .stMarkdown h3 { color: var(--accent) !important; }
+  [data-testid="stSidebar"] .stMarkdown h3 {
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.2px !important;
+    color: var(--text-label) !important;
+    margin: 18px 0 6px !important;
+  }
   
   [data-testid="collapsedControl"] svg {
     color: var(--text-primary) !important;
@@ -128,21 +145,29 @@ st.markdown("""
   [data-testid="metric-container"] {
     background: var(--bg-surface) !important;
     border: 1px solid var(--border) !important;
-    border-radius: 12px !important;
-    padding: 14px 18px !important;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08) !important;
+    border-top: 2px solid var(--border-strong) !important;
+    border-radius: 8px !important;
+    padding: 16px 18px 14px !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.30) !important;
+    transition: border-top-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease !important;
+  }
+  [data-testid="metric-container"]:hover {
+    border-top-color: var(--accent) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(59,130,246,0.10) !important;
   }
   [data-testid="metric-container"] label {
-    color: var(--text-secondary) !important;
-    font-size: 11px !important;
+    color: var(--text-label) !important;
+    font-size: 10px !important;
     font-weight: 600 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
+    letter-spacing: 0.9px !important;
   }
   [data-testid="metric-container"] [data-testid="stMetricValue"] {
-    color: var(--metric-value) !important;
-    font-size: 26px !important;
-    font-weight: 800 !important;
+    color: var(--text-primary) !important;
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    font-family: 'JetBrains Mono', monospace !important;
   }
   [data-testid="metric-container"] [data-testid="stMetricDelta"] {
     color: var(--text-muted) !important;
@@ -153,33 +178,39 @@ st.markdown("""
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 28px;
-    border-radius: 10px;
-    font-size: 52px;
-    font-weight: 900;
-    letter-spacing: -2px;
-    min-width: 90px;
-    margin: 4px 0;
-    border-width: 2px;
+    padding: 6px 22px 8px;
+    border-radius: 6px;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    min-width: 68px;
+    border-width: 1px;
     border-style: solid;
   }
   .grade-A      { background: var(--badge-A-bg); color: var(--badge-A-fg); border-color: var(--badge-A-border); }
   .grade-B      { background: var(--badge-B-bg); color: var(--badge-B-fg); border-color: var(--badge-B-border); }
   .grade-C      { background: var(--badge-C-bg); color: var(--badge-C-fg); border-color: var(--badge-C-border); }
+  .grade-D      { background: var(--badge-D-bg); color: var(--badge-D-fg); border-color: var(--badge-D-border); }
   .grade-Reject { background: var(--badge-R-bg); color: var(--badge-R-fg); border-color: var(--badge-R-border); }
 
-  /* ── VERDICT BOX ── */
+  /* ── VERDICT BOX (grade-aware) ── */
   .verdict-box {
     background: var(--bg-surface);
-    border-left: 4px solid var(--verdict-border);
-    border-radius: 0 8px 8px 0;
-    padding: 14px 20px;
+    border-left: 3px solid var(--border-strong);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
     margin: 10px 0;
-    font-size: 14.5px;
-    font-weight: 500;
-    color: var(--text-primary);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    font-size: 0.86rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
   }
+  .verdict-A      { border-left-color: #22c55e !important; }
+  .verdict-B      { border-left-color: #f59e0b !important; }
+  .verdict-C      { border-left-color: #f97316 !important; }
+  .verdict-D      { border-left-color: #ef4444 !important; }
+  .verdict-Reject { border-left-color: #dc2626 !important; }
 
   /* ── DIVIDER ── */
   hr { border-color: var(--hr-color) !important; }
@@ -204,8 +235,8 @@ st.markdown("""
   [data-testid="stFileUploader"],
   [data-testid="stFileUploader"] > section {
     background: var(--bg-surface) !important;
-    border: 2px dashed var(--border) !important;
-    border-radius: 12px !important;
+    border: 1px dashed var(--border-strong) !important;
+    border-radius: 8px !important;
     padding: 8px !important;
   }
   /* Fix inner dropzone background specifically */
@@ -219,28 +250,73 @@ st.markdown("""
   [data-testid="stFileUploader"] span:not([hidden]):not([aria-hidden]) {
     color: var(--text-primary) !important;
   }
+  /* File uploader "Browse files" button — use theme tokens so it works in both modes */
+  [data-testid="stFileUploader"] [data-testid="stBaseButton-secondary"],
+  [data-testid="stFileUploader"] button {
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 6px !important;
+  }
+  [data-testid="stFileUploader"] [data-testid="stBaseButton-secondary"]:hover,
+  [data-testid="stFileUploader"] button:hover {
+    background: var(--bg-surface2) !important;
+    border-color: var(--accent) !important;
+  }
+
+  /* ── BOTTOM BAR (Streamlit running indicator) ── */
+  [data-testid="stBottom"],
+  [data-testid="stBottom"] > div,
+  [data-testid="stBottom"] > div > div {
+    background: var(--bg-page) !important;
+    color: var(--text-secondary) !important;
+    border-top: 1px solid var(--border) !important;
+  }
 
   /* ── DOWNLOAD BUTTON ── */
   .stDownloadButton > button {
-    background: #238636 !important;
-    color: #ffffff !important;
-    border: none !important;
-    border-radius: 8px !important;
-    font-weight: 700 !important;
-    font-size: 0.95rem !important;
+    background: transparent !important;
+    color: var(--accent) !important;
+    border: 1px solid rgba(59,130,246,0.38) !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
     padding: 10px 0 !important;
     width: 100% !important;
-    transition: background 0.18s ease !important;
+    transition: all 0.15s ease !important;
   }
-  .stDownloadButton > button:hover { background: #2ea043 !important; }
+  .stDownloadButton > button:hover {
+    background: var(--accent-dim) !important;
+    border-color: var(--accent) !important;
+  }
 
   /* ── BUTTONS ── */
   .stButton > button {
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    font-size: 0.84rem !important;
+    transition: all 0.15s ease !important;
+  }
+  .stButton > button:hover {
     background: var(--bg-surface2) !important;
     color: var(--text-primary) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 8px !important;
+    border-color: var(--accent) !important;
+  }
+  .ag-btn-primary .stButton > button {
+    background: var(--accent) !important;
+    color: #fff !important;
+    border: none !important;
     font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(59,130,246,0.28) !important;
+    transition: all 0.2s ease !important;
+  }
+  .ag-btn-primary .stButton > button:hover {
+    background: var(--accent-hover) !important;
+    box-shadow: 0 6px 20px rgba(59,130,246,0.45) !important;
+    transform: translateY(-2px) !important;
   }
 
   /* ── SLIDERS ── */
@@ -295,11 +371,12 @@ st.markdown("""
     margin-top: 8px !important;
   }
 
-  /* ── INFO / WARNING / SUCCESS ── */
+  /* ── ALERTS ── */
   .stAlert {
-    border-radius: 10px !important;
+    border-radius: 6px !important;
     border-width: 1px !important;
-    font-weight: 500 !important;
+    font-weight: 400 !important;
+    font-size: 0.84rem !important;
   }
 
   /* ── TOGGLE LABEL ── */
@@ -324,9 +401,9 @@ st.markdown("""
 
   /* ── MAIN CONTENT CONTAINER SPACING ── */
   .block-container {
-    padding-top: 2rem !important;
-    padding-bottom: 3rem !important;
-    max-width: 1180px !important;
+    padding-top: 2.5rem !important;
+    padding-bottom: 4rem !important;
+    max-width: 1200px !important;
   }
 
   /* ── FIX: Hide sidebar collapse/expand keyboard-shortcut tooltip ── */
@@ -397,6 +474,103 @@ st.markdown("""
     max-width: 24px !important;
     overflow: hidden !important;
   }
+
+  /* ── SECTION LABEL ── */
+  .ag-section-label {
+    display: flex; align-items: center; gap: 10px;
+    margin: 22px 0 14px;
+  }
+  .ag-section-bar {
+    width: 3px; height: 12px; background: var(--accent);
+    border-radius: 2px; flex-shrink: 0;
+  }
+  .ag-section-text {
+    font-size: 0.68rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1.2px;
+    color: var(--text-label); white-space: nowrap;
+  }
+  .ag-section-rule { flex: 1; height: 1px; background: var(--border); }
+
+  /* ── STATUS INDICATOR ── */
+  .ag-status {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 6px;
+    border: 1px solid var(--border);
+    margin: 8px 0; font-size: 0.84rem; color: var(--text-secondary);
+  }
+  .ag-status-ok   { border-color: rgba(34,197,94,0.20);  background: rgba(34,197,94,0.04);  }
+  .ag-status-warn { border-color: rgba(245,158,11,0.22); background: rgba(245,158,11,0.04); }
+  .ag-status-err  { border-color: rgba(239,68,68,0.22);  background: rgba(239,68,68,0.04);  }
+  .ag-status-dot  { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+                    animation: pulseDot 2s ease-in-out infinite; }
+  .ag-status-ok .ag-status-dot   { background: var(--success); }
+  .ag-status-warn .ag-status-dot { background: var(--warning); }
+  .ag-status-err .ag-status-dot  { background: var(--danger);  }
+
+  /* ── STAT CARDS ── */
+  .ag-stat-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border); border-top: 2px solid var(--border-strong);
+    border-radius: 8px; padding: 20px 18px 16px; text-align: center;
+    transition: border-top-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    animation: cardEntrance 0.5s ease both;
+  }
+  .ag-stat-card:hover {
+    border-top-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59,130,246,0.12);
+  }
+  .ag-stat-value {
+    font-size: 1.75rem; font-weight: 600; color: var(--text-primary);
+    letter-spacing: -0.5px; line-height: 1;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .ag-stat-label {
+    font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.9px; color: var(--text-label); margin-top: 7px;
+  }
+  .ag-stat-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── KEYFRAME ANIMATIONS ── */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatIcon {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-5px); }
+  }
+  @keyframes scanLine {
+    0%   { top: 0%;   opacity: 0.6; }
+    50%  { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1;   transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.75); }
+  }
+  @keyframes titleGlow {
+    0%, 100% { text-shadow: 0 0 20px rgba(59,130,246,0.0); }
+    50%       { text-shadow: 0 0 20px rgba(59,130,246,0.25), 0 0 40px rgba(96,165,250,0.12); }
+  }
+  @keyframes cardEntrance {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── DEFECT LEGEND ── */
+  .ag-legend-item {
+    display: flex; align-items: center; gap: 11px;
+    padding: 10px 14px; border-radius: 6px;
+    background: var(--bg-surface); border: 1px solid var(--border);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .ag-legend-item:hover {
+    border-color: var(--border-strong);
+    transform: translateX(2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .ag-swatch { width: 3px; height: 32px; border-radius: 2px; flex-shrink: 0; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -441,108 +615,162 @@ if st.session_state.light_mode:
     st.markdown("""
     <style>
       :root {
-        --bg-page:        #f5f7fa !important;
+        --bg-page:        #f2f4f8 !important;
         --bg-surface:     #ffffff !important;
-        --bg-surface2:    #eef1f6 !important;
+        --bg-surface2:    #edf0f5 !important;
+        --bg-elevated:    #e4e8f0 !important;
         --bg-input:       #ffffff !important;
-        --border:         #d0d7de !important;
-        --text-primary:   #1a1f2e !important;
-        --text-secondary: #57606a !important;
-        --text-muted:     #8c959f !important;
-        --accent:         #0969da !important;
-        --accent-hover:   #0860ca !important;
-        --success:        #1a7f37 !important;
-        --warning:        #9a6700 !important;
-        --danger:         #cf222e !important;
-        --tab-active-bg:  #f5f7fa !important;
-        --sidebar-bg:     #ffffff !important;
-        --hr-color:       #d0d7de !important;
-        --badge-A-bg:     #dafbe1 !important;
-        --badge-A-fg:     #1a7f37 !important;
-        --badge-A-border: #2da44e !important;
-        --badge-B-bg:     #fff8c5 !important;
-        --badge-B-fg:     #9a6700 !important;
-        --badge-B-border: #d4a72c !important;
-        --badge-C-bg:     #fff1e5 !important;
-        --badge-C-fg:     #bc4c00 !important;
-        --badge-C-border: #e16f24 !important;
-        --badge-R-bg:     #ffebe9 !important;
-        --badge-R-fg:     #cf222e !important;
-        --badge-R-border: #f85149 !important;
-        --verdict-border: #0969da !important;
-        --metric-value:   #0969da !important;
+        --border:         #dce1ea !important;
+        --border-strong:  #c2c9d6 !important;
+        --text-primary:   #0f1623 !important;
+        --text-secondary: #4b5563 !important;
+        --text-muted:     #9ca3af !important;
+        --text-label:     #6b7280 !important;
+        --accent:         #2563eb !important;
+        --accent-dim:     rgba(37,99,235,0.08) !important;
+        --accent-hover:   #1d4ed8 !important;
+        --success:        #16a34a !important;
+        --warning:        #d97706 !important;
+        --danger:         #dc2626 !important;
+        --tab-active-bg:  #f2f4f8 !important;
+        --sidebar-bg:     #f8f9fc !important;
+        --hr-color:       #e0e4ed !important;
+        --metric-value:   #0f1623 !important;
+        --badge-A-bg:     rgba(22,163,74,0.08) !important;  --badge-A-fg: #15803d !important;  --badge-A-border: rgba(21,128,61,0.28) !important;
+        --badge-B-bg:     rgba(217,119,6,0.08) !important;  --badge-B-fg: #b45309 !important;  --badge-B-border: rgba(180,83,9,0.28) !important;
+        --badge-C-bg:     rgba(234,88,12,0.08) !important;  --badge-C-fg: #c2410c !important;  --badge-C-border: rgba(194,65,12,0.28) !important;
+        --badge-D-bg:     rgba(220,38,38,0.08) !important;  --badge-D-fg: #b91c1c !important;  --badge-D-border: rgba(185,28,28,0.28) !important;
+        --badge-R-bg:     rgba(185,28,28,0.10) !important;  --badge-R-fg: #991b1b !important;  --badge-R-border: rgba(153,27,27,0.38) !important;
       }
 
-      /* Streamlit's own dark-mode class overrides our :root — reset it */
       .stApp, [data-testid="stAppViewContainer"],
       [data-testid="stHeader"], [data-testid="stMain"] {
-        background-color: #f5f7fa !important;
-        color: #1a1f2e !important;
+        background-color: #f2f4f8 !important;
+        color: #0f1623 !important;
       }
 
-      /* Sidebar in light mode */
       [data-testid="stSidebar"],
       [data-testid="stSidebar"] > div:first-child {
-        background: #ffffff !important;
-        border-right: 1px solid #d0d7de !important;
+        background: #f8f9fc !important;
+        border-right: 1px solid #dce1ea !important;
       }
-      [data-testid="stSidebar"] * { color: #1a1f2e !important; }
+      [data-testid="stSidebar"] * { color: #0f1623 !important; }
 
-      /* Inputs, selects, text areas */
       input, select, textarea,
       [data-baseweb="input"] input,
       [data-baseweb="select"] [data-testid="stSelectbox"] {
         background: #ffffff !important;
-        color: #1a1f2e !important;
-        border-color: #d0d7de !important;
+        color: #0f1623 !important;
+        border-color: #dce1ea !important;
       }
 
-      /* Tab panel in light */
-      .stTabs [data-baseweb="tab-panel"] {
-        background: #f5f7fa !important;
-      }
+      .stTabs [data-baseweb="tab-panel"] { background: #f2f4f8 !important; }
 
-      /* Markdown and general text */
       .stMarkdown, .stMarkdown p, .stMarkdown li,
       .stMarkdown span, .element-container p {
-        color: #1a1f2e !important;
+        color: #0f1623 !important;
       }
 
-      /* Dataframe and standard tables */
-      [data-testid="stDataFrame"] td, 
+      [data-testid="stDataFrame"] td,
       [data-testid="stDataFrame"] th,
       [data-testid="stTable"] td,
       [data-testid="stTable"] th {
-        color: #1a1f2e !important; 
+        color: #0f1623 !important;
         background: #ffffff !important;
-        border-color: #d0d7de !important;
+        border-color: #dce1ea !important;
       }
       [data-testid="stDataFrame"] tr:nth-child(even) td,
-      [data-testid="stTable"] tr:nth-child(even) td { 
-        background: #f5f7fa !important; 
+      [data-testid="stTable"] tr:nth-child(even) td {
+        background: #f2f4f8 !important;
       }
       
-      /* File uploader button fix for light mode */
+      /* ── FIX: Browse files button — override dark-theme border/bg in light mode ── */
+      [data-testid="stFileUploader"] [data-testid="stBaseButton-secondary"],
+      [data-testid="stFileUploader"] button[kind="secondary"],
+      [data-testid="stFileUploader"] button {
+        color: #0f1623 !important;
+        background: #ffffff !important;
+        border: 1px solid #c2c9d6 !important;
+        border-radius: 6px !important;
+      }
+      [data-testid="stFileUploader"] [data-testid="stBaseButton-secondary"]:hover,
+      [data-testid="stFileUploader"] button:hover {
+        background: #edf0f5 !important;
+        border-color: #2563eb !important;
+      }
+
       [data-testid="stFileUploader"] [data-testid="stBaseButton-secondary"]::after,
       [data-testid="stFileUploader"] button.st-emotion-cache-abpmmt::after {
-        color: #1a1f2e !important;
-        background-color: #f6f8fa !important;
-        border: 1px solid #d0d7de !important;
-        padding: 4px 12px !important;
-        border-radius: 6px !important;
-        display: inline-block !important;
+        color: #0f1623 !important;
+        background-color: transparent !important;
+        border: none !important;
+        padding: 0 !important;
       }
       [data-testid="stFileUploader"] [data-testid="stBaseButton-secondary"]:hover::after,
       [data-testid="stFileUploader"] button.st-emotion-cache-abpmmt:hover::after {
-        background-color: #f3f4f6 !important;
-        border-color: #1a1f2e !important;
+        background-color: transparent !important;
+        border: none !important;
       }
-      
-      /* General buttons in light mode */
-      button[data-testid="baseButton-secondary"] {
-        color: #1a1f2e !important;
+
+      /* ── FIX: All secondary/native Streamlit buttons ── */
+      button[data-testid="baseButton-secondary"],
+      [data-testid="stBaseButton-secondary"] {
+        color: #0f1623 !important;
         background: #ffffff !important;
-        border-color: #d0d7de !important;
+        border: 1px solid #c2c9d6 !important;
+      }
+
+      /* ── FIX: Black progress/status bar & spinner elements ── */
+      [data-testid="stStatusWidget"],
+      [data-testid="stStatusWidget"] > div,
+      .stSpinner > div,
+      [data-testid="stNotification"] {
+        background: #ffffff !important;
+        color: #0f1623 !important;
+        border: 1px solid #dce1ea !important;
+      }
+      /* Streamlit's running/progress bar at bottom */
+      [data-testid="stBottom"],
+      [data-testid="stBottom"] > div {
+        background: #f2f4f8 !important;
+      }
+      /* Native Streamlit stProgress track */
+      .stProgress > div > div > div {
+        background-color: #dce1ea !important;
+      }
+      .stProgress > div > div > div > div {
+        background-color: #2563eb !important;
+      }
+      /* The fixed bottom bar Streamlit renders while running */
+      section[data-testid="stMain"] ~ div,
+      .stApp > div:last-child:not([data-testid]) {
+        background: #f2f4f8 !important;
+        color: #0f1623 !important;
+      }
+      /* Any remaining dark surfaces */
+      [style*="background-color: rgb(14, 17, 23)"],
+      [style*="background-color: rgb(11, 12, 16)"],
+      [style*="background: rgb(14, 17, 23)"] {
+        background-color: #f2f4f8 !important;
+      }
+
+      /* Light-mode: fix gradient title so it reads on white */
+      h1[style*="-webkit-text-fill-color"],
+      h1[style*="background-clip"] {
+        background: linear-gradient(135deg, #0f1623 0%, #2563eb 60%, #1d4ed8 100%) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        background-clip: text !important;
+      }
+
+      /* Light-mode: fix hero text + sub colours */
+      .ag-hero-title { color: #0f1623 !important; }
+      .ag-hero-sub   { color: #4b5563 !important; }
+
+      /* Light-mode: sidebar card backgrounds */
+      [data-testid="stSidebar"] [style*="background:var(--bg-surface)"] {
+        background: #ffffff !important;
+        border-color: #dce1ea !important;
       }
     </style>
     """, unsafe_allow_html=True)
@@ -731,9 +959,9 @@ def generate_pdf(result, original_path, annotated_path):
     DARK_GREY    = C('#4a5568')
     BLACK        = C('#1a202c')
 
-    GRADE_FG = {'A': C('#1a7f37'), 'B': C('#7d5900'), 'C': C('#bc4c00'), 'Reject': C('#b31d1d')}
-    GRADE_BG = {'A': C('#dafbe1'), 'B': C('#fff8c5'), 'C': C('#fff1e5'), 'Reject': C('#ffebe9')}
-    GRADE_BD = {'A': C('#2da44e'), 'B': C('#d4a72c'), 'C': C('#e16f24'), 'Reject': C('#f85149')}
+    GRADE_FG = {'A': C('#1a7f37'), 'B': C('#7d5900'), 'C': C('#bc4c00'), 'D': C('#c04b00'), 'Reject': C('#b31d1d')}
+    GRADE_BG = {'A': C('#dafbe1'), 'B': C('#fff8c5'), 'C': C('#fff1e5'), 'D': C('#fff0e8'), 'Reject': C('#ffebe9')}
+    GRADE_BD = {'A': C('#2da44e'), 'B': C('#d4a72c'), 'C': C('#e16f24'), 'D': C('#e05a20'), 'Reject': C('#f85149')}
 
     g_fg = GRADE_FG.get(grade, DARK_GREY)
     g_bg = GRADE_BG.get(grade, LIGHT_GREY)
@@ -848,6 +1076,7 @@ def generate_pdf(result, original_path, annotated_path):
         'A':      'Approve for shipping — meets all quality standards.',
         'B':      'Minor rework recommended — re-inspect after correction.',
         'C':      'Mandatory rework required before use.',
+        'D':      'Major rework required — multiple significant defects detected.',
         'Reject': 'Critical defects detected — scrap or complete rework.',
     }
 
@@ -1041,7 +1270,7 @@ def generate_pdf(result, original_path, annotated_path):
 
         # Build two image boxes and lay them out with a gap column directly
         orig_box = _img_box(orig_img, 'Original Image')
-        ann_box  = _img_box(ann_img,  'Annotated \u2014 YOLO (blue) + Groq (gold)')
+        ann_box  = _img_box(ann_img,  'Annotated \u2014 YOLO (blue) + VLM (gold)')
         img_with_gap = Table(
             [[orig_box, Spacer(GAP, 1), ann_box]],
             colWidths=[img_w, GAP, img_w]
@@ -1079,7 +1308,7 @@ def generate_pdf(result, original_path, annotated_path):
     if result['defects']:
         for i, d in enumerate(result['defects'], 1):
             src     = d.get('source', 'yolo')
-            src_lbl = 'Groq' if src == 'groq' else 'YOLO'
+            src_lbl = 'VLM' if src == 'groq' else 'YOLO'
             sev     = SEVERITY_WEIGHTS.get(d['class'],
                         SOLDER_SEVERITY_PDF.get(d['class'], 0.50))
             sev_str = f"{sev:.2f}"
@@ -1135,8 +1364,10 @@ def generate_pdf(result, original_path, annotated_path):
          Paragraph('75 – 89',  s_td), Paragraph('Good, minor issues', s_td_l), Paragraph('Minor rework, re-inspect', s_td_l)],
         [Paragraph('C', PS('lC', fontSize=8, textColor=C('#bc4c00'), fontName='Helvetica-Bold', alignment=TA_CENTER)),
          Paragraph('60 – 74',  s_td), Paragraph('Rework required', s_td_l),    Paragraph('Mandatory rework before use', s_td_l)],
+        [Paragraph('D', PS('lD', fontSize=8, textColor=C('#c04b00'), fontName='Helvetica-Bold', alignment=TA_CENTER)),
+         Paragraph('45 – 59',  s_td), Paragraph('Poor — major rework', s_td_l), Paragraph('Major rework required', s_td_l)],
         [Paragraph('Reject', PS('lR', fontSize=8, textColor=C('#b31d1d'), fontName='Helvetica-Bold', alignment=TA_CENTER)),
-         Paragraph('< 60',     s_td), Paragraph('Critical defects', s_td_l),   Paragraph('Scrap or complete rework', s_td_l)],
+         Paragraph('< 45',     s_td), Paragraph('Critical defects', s_td_l),   Paragraph('Scrap or complete rework', s_td_l)],
     ]
     lg = Table(legend_data, colWidths=[W*0.10, W*0.18, W*0.35, W*0.37], repeatRows=1)
     lg.setStyle(TableStyle([
@@ -1185,31 +1416,42 @@ def generate_pdf(result, original_path, annotated_path):
 _hcol_l, _hcol_r = st.columns([5, 1])
 with _hcol_l:
     st.markdown("""
-    <h1 style='font-size:2.4rem; margin-bottom:0; margin-top:0'>🔬 AutoGrade</h1>
-    <p style='color:var(--text-secondary); font-size:0.95rem; margin-top:2px; font-weight:500'>
-        PCB Surface Defect Detection &amp; Multi-Parameter Quality Grading
-        &nbsp;·&nbsp;
-        <span style='color:var(--success); font-weight:600'>RVCE EL Project 2025-26</span>
+    <div style='display:flex; align-items:baseline; gap:12px; margin-bottom:3px; margin-top:2px;
+                animation: fadeSlideIn 0.6s ease both'>
+      <h1 style='font-size:2.1rem; margin:0; letter-spacing:-1px; font-weight:800;
+                 font-family:Inter,sans-serif;
+                 background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 60%, var(--accent-hover) 100%);
+                 -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+                 background-clip: text;
+                 animation: titleGlow 4s ease-in-out infinite;'>AutoGrade</h1>
+      <span style='font-size:0.65rem; font-weight:600; color:var(--accent); background:var(--accent-dim);
+                   padding:2px 7px; border-radius:4px; letter-spacing:0.4px;
+                   border:1px solid rgba(59,130,246,0.22); position:relative; top:-4px;
+                   flex-shrink:0'>v1.0</span>
+    </div>
+    <p style='color:var(--text-label); font-size:0.79rem; margin:0; font-weight:400; letter-spacing:0.1px;
+              animation: fadeSlideIn 0.6s 0.15s ease both; opacity:0; animation-fill-mode:both'>
+        PCB Surface Defect Detection &amp; Quality Grading &nbsp;&middot;&nbsp; RVCE EL Project 2025&#8211;26
     </p>
     """, unsafe_allow_html=True)
 with _hcol_r:
     st.markdown('<div style="padding-top:18px; text-align:right">', unsafe_allow_html=True)
     _lm_new = st.toggle(
-        "☀️ Light mode" if not st.session_state.light_mode else "🌙 Dark mode",
+        "Light" if not st.session_state.light_mode else "Dark",
         value=st.session_state.light_mode,
         key='_theme_toggle',
-        help="Switch between dark and light UI theme"
+        help="Toggle display theme"
     )
     if _lm_new != st.session_state.light_mode:
         st.session_state.light_mode = _lm_new
         st.rerun()
     st.markdown('</div>', unsafe_allow_html=True)
 
-st.divider()
+st.markdown("<hr style='border:none;border-top:1px solid var(--border);margin:4px 0 0 0'/>", unsafe_allow_html=True)
 
 # ── Sidebar — Settings ──────────────────────────────────
 with st.sidebar:
-    st.markdown("### ⚙️ Detection Settings")
+    st.markdown("### Detection Settings")
     conf_threshold = st.slider(
         "Confidence Threshold",
         min_value=0.20, max_value=0.80,
@@ -1225,7 +1467,7 @@ with st.sidebar:
     st.divider()
 
     # ── Preprocessing controls ──────────────────────────
-    st.markdown("### 🖼️ Image Preprocessing")
+    st.markdown("### Preprocessing")
     st.caption("Helps real-world photos look more like training data.")
 
     use_preprocessing = st.toggle("Enable Preprocessing", value=False,
@@ -1254,34 +1496,103 @@ with st.sidebar:
         sharpen_strength = 1.5; denoise_h = 6
 
     st.divider()
-    st.markdown("### 📊 Grading Weights")
-    st.markdown("""
-    | Component | Weight |
-    |---|---|
-    | Defect Severity | 40% |
-    | Defect Density  | 30% |
-    | Zone Penalty    | 30% |
-    """)
+    st.markdown("### Grading Weights")
+    for _color, _label, _val, _desc in [
+        ("#3b82f6", "Defect Severity", "40%", "Weighted sum of defect severities"),
+        ("#14b8a6", "Defect Density",  "30%", "Defect area relative to board"),
+        ("#a855f7", "Zone Penalty",    "30%", "Critical zone proximity factor"),
+    ]:
+        st.markdown(f"""
+        <div style='display:flex;align-items:center;gap:10px;padding:7px 10px;
+                    background:var(--bg-surface);border:1px solid var(--border);
+                    border-radius:6px;margin-bottom:5px'>
+            <span style='display:inline-block;width:3px;height:34px;border-radius:2px;
+                         background:{_color};flex-shrink:0'></span>
+            <div style='flex:1;min-width:0'>
+                <div style='font-size:0.80rem;font-weight:700;color:var(--text-primary)'>{_label}</div>
+                <div style='font-size:0.68rem;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>{_desc}</div>
+            </div>
+            <div style='font-size:1.0rem;font-weight:700;color:{_color};flex-shrink:0'>{_val}</div>
+        </div>
+        """, unsafe_allow_html=True)
     st.divider()
-    st.markdown("### 🎯 Grade Thresholds")
-    st.markdown("""
-    | Grade | Score |
-    |---|---|
-    | 🟢 A — Excellent | 90–100 |
-    | 🟡 B — Good      | 75–89  |
-    | 🟠 C — Rework    | 60–74  |
-    | 🔴 Reject        | < 60   |
-    """)
+    st.markdown("### Grade Thresholds")
+    for _color, _grade, _score, _action in [
+        ("#22c55e", "A", "90–100", "Ship"),
+        ("#f59e0b", "B", "75–89",  "Minor rework"),
+        ("#f97316", "C", "60–74",  "Mandatory rework"),
+        ("#ef4444", "D", "45–59",  "Major rework"),
+        ("#dc2626", "✕", "< 45",   "Scrap"),
+    ]:
+        st.markdown(f"""
+        <div style='display:flex;align-items:center;gap:10px;padding:7px 10px;
+                    background:var(--bg-surface);border:1px solid var(--border);
+                    border-radius:6px;margin-bottom:5px'>
+            <span style='display:inline-block;width:3px;height:34px;border-radius:2px;
+                         background:{_color};flex-shrink:0'></span>
+            <div style='display:flex;align-items:center;justify-content:center;
+                        width:22px;height:22px;border-radius:4px;flex-shrink:0;
+                        background:{_color}22;border:1px solid {_color}55'>
+                <span style='font-size:0.72rem;font-weight:800;color:{_color}'>{_grade}</span>
+            </div>
+            <div style='flex:1'>
+                <div style='font-size:0.80rem;font-weight:700;color:var(--text-primary)'>{_action}</div>
+                <div style='font-size:0.68rem;color:var(--text-secondary)'>Score: {_score}</div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+    st.divider()
+    st.markdown("### Detectable Defects")
+    _sidebar_defects = [
+        ("#00c8dc", "Missing Hole",    "Absent drill hole"),
+        ("#32c832", "Mouse Bite",      "Notch along PCB edge"),
+        ("#ff3232", "Open Circuit",    "Broken trace"),
+        ("#3232ff", "Short",           "Unintended trace bridge"),
+        ("#ffa500", "Spur",            "Protruding copper spike"),
+        ("#b400ff", "Spurious Copper", "Excess copper residue"),
+    ]
+    for _sc, _sn, _sd in _sidebar_defects:
+        st.markdown(f"""
+        <div style='display:flex;align-items:center;gap:10px;padding:7px 10px;
+                    background:var(--bg-surface);border:1px solid var(--border);
+                    border-radius:6px;margin-bottom:5px'>
+            <span style='display:inline-block;width:3px;height:28px;border-radius:2px;
+                         background:{_sc};flex-shrink:0'></span>
+            <div>
+                <div style='font-size:0.80rem;font-weight:700;color:var(--text-primary)'>{_sn}</div>
+                <div style='font-size:0.70rem;color:var(--text-secondary)'>{_sd}</div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
 
 # ── Input Tabs ──────────────────────────────────────────
-tab_upload, tab_camera = st.tabs(["📁  Upload Image", "📷  Capture PCB"])
+tab_upload, tab_camera = st.tabs(["Upload Image", "Capture PCB"])
 
 if 'uploader_key' not in st.session_state:
     st.session_state.uploader_key = 0
 if 'camera_key' not in st.session_state:
     st.session_state.camera_key = 0
+if 'use_sample_image' not in st.session_state:
+    st.session_state.use_sample_image = False
 
 image_source = None
+
+# ── Handle "Try Sample Image" session state ──────────────────────────────
+if st.session_state.get('use_sample_image', False):
+    import glob as _glob
+    _sample_dir = os.path.join(os.path.dirname(__file__), 'PCB')
+    _samples = sorted(_glob.glob(os.path.join(_sample_dir, '*.jpg')))
+    if _samples:
+        # Pick the 3rd image (index 2) — gives a good chance of detections
+        _sample_path = _samples[min(2, len(_samples)-1)]
+        with open(_sample_path, 'rb') as _sf:
+            _sample_bytes = _sf.read()
+        image_source = BytesIO(_sample_bytes)
+        image_source.name = os.path.basename(_sample_path)
+        # Reset flag so subsequent reruns don't keep reloading
+        st.session_state.use_sample_image = False
+        st.info(f"🧪 Sample image loaded: `{image_source.name}` — running full inspection…")
 
 with tab_upload:
     uploaded_file = st.file_uploader(
@@ -1402,9 +1713,9 @@ if image_source is not None:
             st.stop()
 
     # ────────────────────────────────────────────────
-    # STEP 0B — PCB Gate Check (Groq)
+    # STEP 0B — PCB Gate Check (VLM)
     # ────────────────────────────────────────────────
-    with st.spinner("🔎 Verifying image is a PCB (Groq)..."):
+    with st.spinner("🔎 Verifying image is a PCB..."):
         is_pcb, pcb_conf, pcb_reason, pcb_model = groq_vision.is_pcb_image(tmp_path)
 
     if not is_pcb:
@@ -1414,7 +1725,7 @@ if image_source is not None:
                     border-radius:10px;padding:18px 24px;margin:12px 0'>
             <h4 style='color:var(--badge-R-fg);margin:0 0 6px 0'>&#10060; Not a PCB Image</h4>
             <p style='color:var(--text-primary);margin:0'>
-                Groq validation rejected this image with
+                VLM validation rejected this image with
                 <b>{pcb_conf*100:.0f}% confidence</b>.<br>
                 <span style='color:var(--text-secondary)'>{pcb_reason}</span>
             </p>
@@ -1424,10 +1735,10 @@ if image_source is not None:
         st.stop()
     elif pcb_conf == 0.0:
         # API failed — show warning but continue
-        st.warning(f"⚠️ Groq PCB check skipped ({pcb_reason}). Proceeding with YOLO only.")
+        st.warning(f"⚠️ VLM PCB check skipped ({pcb_reason}). Proceeding with YOLO only.")
     elif "[Low-confidence rejection overridden" in pcb_reason:
         # Was flagged as non-PCB but with low confidence — show soft warning
-        st.info(f"ℹ️ Groq was uncertain about this image ({pcb_conf*100:.0f}% confidence). Proceeding with inspection anyway.")
+        st.info(f"ℹ️ VLM was uncertain about this image ({pcb_conf*100:.0f}% confidence). Proceeding with inspection anyway.")
 
     # ────────────────────────────────────────────────
     # STEP 1 — Preprocessing (optional)
@@ -1450,26 +1761,29 @@ if image_source is not None:
     # ────────────────────────────────────────────────
     # STEP 2 — YOLO structural defect detection
     # ────────────────────────────────────────────────
+    import time as _time
     with st.spinner("🔬 Step 1/2 — YOLO structural analysis..."):
+        _yolo_t0 = _time.perf_counter()
         result = grade_pcb(model_input_path, model, conf=conf_threshold, iou=iou_threshold)
         annotated_img = get_annotated_image_clean(
             model_input_path, model,
             conf=conf_threshold, iou=iou_threshold
         )
+        _yolo_ms = int((_time.perf_counter() - _yolo_t0) * 1000)
 
     # ────────────────────────────────────────────────
-    # STEP 3 — Groq solder defect detection
+    # STEP 3 — VLM solder defect detection
     # ────────────────────────────────────────────────
     img_h_px, img_w_px = annotated_img.shape[:2]
-    with st.spinner("🤖 Step 2/2 — Groq solder defect analysis..."):
+    with st.spinner("🤖 Step 2/2 — VLM solder defect analysis..."):
         solder_defects, groq_err = groq_vision.detect_solder_defects(
             model_input_path, img_w_px, img_h_px
         )
 
-    # Merge Groq solder defects into the result
+    # Merge VLM solder defects into the result
     groq_defect_count = len(solder_defects)
     if solder_defects:
-        # Annotate image with gold Groq boxes
+        # Annotate image with gold VLM boxes
         annotated_bgr = cv2.cvtColor(annotated_img, cv2.COLOR_RGB2BGR)
         annotated_bgr = groq_vision.draw_solder_defects(annotated_bgr, solder_defects)
         annotated_img = cv2.cvtColor(annotated_bgr, cv2.COLOR_BGR2RGB)
@@ -1523,93 +1837,113 @@ if image_source is not None:
         log_inspection(result, annotated_tmp, source=_src)
         st.session_state.logged_images.add(file_uid)
 
-    # ── Groq status badge ────────────────────────────────
+    # ── VLM status badge ────────────────────────────────
     if groq_err:
-        st.warning(f"\u26a0\ufe0f Groq solder scan: {groq_err}")
+        st.markdown(f"""
+        <div class='ag-status ag-status-warn'>
+            <span class='ag-status-dot'></span>
+            VLM solder scan: {groq_err}
+        </div>
+        """, unsafe_allow_html=True)
     elif groq_defect_count > 0:
         st.markdown(f"""
-        <div style='background:var(--bg-surface);border:1px solid var(--warning);
-                    border-radius:8px;padding:10px 16px;margin:8px 0;
-                    display:flex;align-items:center;gap:10px'>
-            <span style='font-size:1.2rem'>&#x1F916;</span>
-            <span style='color:var(--warning);font-weight:600'>Groq detected
-            {groq_defect_count} additional solder defect{"s" if groq_defect_count>1 else ""}
-            </span>
-            <span style='color:var(--text-secondary);font-size:0.8rem'>(shown in gold boxes)</span>
+        <div class='ag-status ag-status-warn'>
+            <span class='ag-status-dot'></span>
+            VLM detected {groq_defect_count} additional solder defect{"s" if groq_defect_count>1 else ""}
+            <span style='color:var(--text-muted);font-size:0.78rem;margin-left:4px'>(shown in gold boxes)</span>
         </div>
         """, unsafe_allow_html=True)
     else:
         st.markdown("""
-        <div style='background:var(--bg-surface);border:1px solid var(--success);
-                    border-radius:8px;padding:10px 16px;margin:8px 0;
-                    display:flex;align-items:center;gap:10px'>
-            <span style='font-size:1.2rem'>&#x1F916;</span>
-            <span style='color:var(--success);font-weight:600'>Groq: No solder defects detected</span>
+        <div class='ag-status ag-status-ok'>
+            <span class='ag-status-dot'></span>
+            VLM: No solder defects detected
         </div>
         """, unsafe_allow_html=True)
 
 
     # ── Images panel ────────────────────────────────────
+    _sec = lambda t: f"<div class='ag-section-label'><span class='ag-section-bar'></span><span class='ag-section-text'>{t}</span><span class='ag-section-rule'></span></div>"
     if prep_rgb is not None:
         # 3-panel: original | preprocessed | detected
         col1, col2, col3 = st.columns(3)
         with col1:
-            st.markdown("##### 📷 Original")
+            st.markdown(_sec("Original"), unsafe_allow_html=True)
             st.image(Image.open(tmp_path), use_container_width=True)
         with col2:
-            st.markdown("##### ✨ Preprocessed")
+            st.markdown(_sec("Preprocessed"), unsafe_allow_html=True)
             st.image(prep_rgb, use_container_width=True)
         with col3:
-            st.markdown("##### 🔍 Detected Defects")
+            st.markdown(_sec("Detected Defects"), unsafe_allow_html=True)
             st.image(annotated_img, use_container_width=True)
     else:
         col1, col2 = st.columns(2)
         with col1:
-            st.markdown("##### 📷 Original Image")
+            st.markdown(_sec("Original Image"), unsafe_allow_html=True)
             st.image(Image.open(tmp_path), use_container_width=True)
         with col2:
-            st.markdown("##### 🔍 Detected Defects")
+            st.markdown(_sec("Detected Defects"), unsafe_allow_html=True)
             st.image(annotated_img, use_container_width=True)
 
-    st.divider()
+    st.markdown("<div class='ag-section-label'><span class='ag-section-bar'></span><span class='ag-section-text'>Quality Grade</span><span class='ag-section-rule'></span></div>", unsafe_allow_html=True)
 
     # ── Grade display ───────────────────────────────────
     grade = result['grade']
     score = result['score']
 
     grade_class = f"grade-{grade.replace(' ','')}"
+    verdict_class = f"verdict-{grade.replace(' ','')}"
     verdict_map = {
-        'A':      '✅ Approve for shipping — meets quality standards.',
-        'B':      '🔧 Minor rework recommended — re-inspect after fixing.',
-        'C':      '⚠️  Mandatory rework before use.',
-        'Reject': '❌ Critical defects — scrap or complete rework.'
+        'A':      'Approve for shipping — meets quality standards.',
+        'B':      'Minor rework recommended — re-inspect after fixing.',
+        'C':      'Mandatory rework before use.',
+        'D':      'Major rework required — multiple significant defects detected.',
+        'Reject': 'Critical defects — scrap or complete rework.'
     }
 
     st.markdown(f"""
     <div style='display:flex; align-items:center; gap:24px; margin-bottom:8px'>
         <div class='grade-badge {grade_class}'>{grade}</div>
         <div>
-            <div style='font-size:2rem; font-weight:800; color:var(--text-primary)'>{score}<span style='font-size:1rem; color:var(--text-secondary)'>/100</span></div>
-            <div style='color:var(--text-secondary); font-size:0.85rem'>Quality Score</div>
+            <div style='font-size:1.6rem; font-weight:700; color:var(--text-primary); font-family:"JetBrains Mono",monospace'>{score}<span style='font-size:0.85rem; color:var(--text-secondary); font-weight:400'> / 100</span></div>
+            <div style='color:var(--text-label); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.8px; font-weight:600'>Quality Score</div>
         </div>
     </div>
-    <div class='verdict-box'>{verdict_map.get(grade,'')}</div>
+    <div class='verdict-box {verdict_class}'>{verdict_map.get(grade,'')}</div>
     """, unsafe_allow_html=True)
 
-    st.divider()
+    # ── Defect Class Legend (Sidebar) ───────────────────────────────────
+    with st.sidebar:
+        st.markdown("<div class='ag-section-label'><span class='ag-section-bar'></span><span class='ag-section-text'>Defect Legend</span><span class='ag-section-rule'></span></div>", unsafe_allow_html=True)
+        _defect_legend = [
+            ("#00c8dc", "Missing Hole",    "Absent drill hole"),
+            ("#32c832", "Mouse Bite",      "Notch along edge"),
+            ("#ff3232", "Open Circuit",    "Broken trace"),
+            ("#3232ff", "Short",           "Unintended bridge"),
+            ("#ffa500", "Spur",            "Copper spike"),
+            ("#b400ff", "Spurious Copper", "Excess blob"),
+        ]
+        for _color, _name, _desc in _defect_legend:
+            st.markdown(f"""
+            <div class='ag-legend-item' style='margin-bottom:8px; display:flex; align-items:center; gap:8px'>
+                <span class='ag-swatch' style='background:{_color}; width:12px; height:12px; border-radius:3px; display:inline-block'></span>
+                <span style='font-size:0.8rem; font-weight:600'>{_name}</span>
+            </div>
+            """, unsafe_allow_html=True)
+
+    st.markdown("<div class='ag-section-label'><span class='ag-section-bar'></span><span class='ag-section-text'>Inspection Metrics</span><span class='ag-section-rule'></span></div>", unsafe_allow_html=True)
 
     # ── Metrics row ─────────────────────────────────────
-    m1, m2, m3, m4 = st.columns(4)
+    m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("Defects Found",  result['defect_count'])
     m2.metric("Cleanliness",    f"{result['cleanliness']}%")
     m3.metric("Defect Score",   result['D'])
     m4.metric("Zone Penalty",   result['Z'])
-
-    st.divider()
+    m5.metric("Inference", f"{_yolo_ms} ms", help="YOLO detection time on CPU/GPU")
 
     # ── Defect table ────────────────────────────────────
+    st.markdown("<div class='ag-section-label'><span class='ag-section-bar'></span><span class='ag-section-text'>Defect Breakdown</span><span class='ag-section-rule'></span></div>", unsafe_allow_html=True)
     if result['defects']:
-        st.markdown("##### \U0001f4cb Detected Defect Breakdown")
         _solder_sev = {
             'solder_bridge': 0.88, 'lifted_pad': 0.82, 'tombstone': 0.80,
             'solder_burn': 0.75,   'cold_joint': 0.70,  'solder_ball': 0.65,
@@ -1626,20 +1960,68 @@ if image_source is not None:
         } for d in result['defects']])
         st.dataframe(df, use_container_width=True, hide_index=True)
     else:
-        st.success("✅ No defects detected — board is clean.")
+        st.markdown("""
+        <div class='ag-status ag-status-ok'>
+            <span class='ag-status-dot'></span>
+            No defects detected — board is clean.
+        </div>
+        """, unsafe_allow_html=True)
 
-    st.divider()
+    st.markdown("<div class='ag-section-label'><span class='ag-section-bar'></span><span class='ag-section-text'>Export Report</span><span class='ag-section-rule'></span></div>", unsafe_allow_html=True)
 
     # ── PDF Export ──────────────────────────────────────
-    st.markdown("##### 📄 Export Report")
     pdf_bytes = generate_pdf(result, tmp_path, annotated_tmp)
     st.download_button(
-        label="⬇️ Download PDF Report",
+        label="Download PDF Report",
         data=pdf_bytes,
         file_name=f"AutoGrade_{grade}_{score}_{datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).strftime('%Y%m%d_%H%M%S')}.pdf",
         mime="application/pdf",
         use_container_width=True
     )
+
+    st.markdown("<div style='margin-top:12px'></div>", unsafe_allow_html=True)
+
+    # ── Model Card Expander ──────────────────────────────
+    with st.expander("Model Card — Architecture & Training Details", expanded=False):
+        mc1, mc2 = st.columns(2)
+        with mc1:
+            st.markdown("""
+            **Architecture**: YOLOv8n (nano) — Ultralytics
+
+            **Backbone**: CSPDarkNet with C2f modules  
+            **Neck**: PANet (Path Aggregation Network)  
+            **Head**: Decoupled anchor-free detection head  
+            **Parameters**: ~3.2M  
+            **Input size**: 640 × 640 px (auto-scaled)
+
+            **Dataset**: Combined (DeepPCB + custom real-world PCB images)  
+            **Classes**: 6 defect types  
+            **Train / Val split**: 80% / 20%  
+            **Val set**: 428 images · 2,163 instances  
+            **Epochs**: 45 (best checkpoint)  
+            **Augmentation**: Mosaic, flip, HSV jitter, scale
+            """)
+        with mc2:
+            st.markdown("""
+            **Per-class Metrics — best.pt (Epoch 45)**
+
+            | Defect Class | P | R | mAP@50 |
+            |---|---|---|---|
+            | Missing Hole | 0.954 | 0.769 | 0.811 |
+            | Mouse Bite | 0.898 | 0.730 | 0.771 |
+            | Open Circuit | 0.922 | 0.609 | 0.653 |
+            | Short | 0.919 | 0.751 | 0.788 |
+            | Spur | 0.916 | 0.655 | 0.707 |
+            | Spurious Copper | 0.897 | 0.629 | 0.669 |
+            | **Overall** | **0.918** | **0.690** | **0.733** |
+
+            *A Vision Language Model (VLM) handles solder defects not in the YOLO training set.*
+            """)
+        st.markdown("""
+        **Overall Model Metrics**: mAP@50 = 0.733 · mAP@50-95 = 0.485 · Precision = 0.918 · Recall = 0.690 · F1 = 0.789  
+        **Inference backend**: Ultralytics YOLO (PyTorch) + Vision Language Model (VLM)  
+        **Hardware tested on**: CPU inference ~180-400ms · GPU (T4) ~28ms
+        """)
 
     # Cleanup
     try:
@@ -1651,16 +2033,117 @@ if image_source is not None:
         pass
 
 else:
-    # Empty state — themed
+    # ── Empty state — model metrics strip + CTA ─────────────────────────────
+
+    # ── Hero ─────────────────────────────────────────────────────────────────
     st.markdown("""
-    <div style='text-align:center; padding:60px 0'>
-        <div style='font-size:4rem'>&#x1F52C;</div>
-        <div style='font-size:1.2rem; margin-top:12px;
-                    color:var(--text-primary); font-weight:600'>
-            Upload a PCB image to begin inspection
+    <style>
+      .ag-hero-wrap { animation: fadeSlideIn 0.5s ease both; }
+      .ag-hero-icon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 60px; height: 60px; border-radius: 14px;
+        background: var(--accent-dim); border: 1px solid rgba(59,130,246,0.22);
+        position: relative; overflow: hidden;
+        animation: floatIcon 3.5s ease-in-out infinite;
+        box-shadow: 0 4px 20px rgba(59,130,246,0.15);
+      }
+      .ag-hero-icon::after {
+        content: '';
+        position: absolute; left: 0; right: 0; height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(59,130,246,0.7), transparent);
+        animation: scanLine 2.5s ease-in-out infinite;
+      }
+      .ag-hero-title {
+        font-size: 1.2rem; font-weight: 700; color: var(--text-primary);
+        margin-top: 12px; letter-spacing: -0.3px;
+        animation: fadeSlideIn 0.5s 0.1s ease both; opacity: 0; animation-fill-mode: both;
+      }
+      .ag-hero-sub {
+        font-size: 0.82rem; margin-top: 6px; color: var(--text-secondary);
+        animation: fadeSlideIn 0.5s 0.2s ease both; opacity: 0; animation-fill-mode: both;
+      }
+    </style>
+    <div class='ag-hero-wrap' style='text-align:center; padding:20px 0 14px 0'>
+        <div class='ag-hero-icon'>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M6 4V2M10 4V2M14 4V2M18 4V2M6 20v2M10 20v2M14 20v2M18 20v2"/>
+                <line x1="6" y1="10" x2="18" y2="10"/>
+                <line x1="6" y1="14" x2="18" y2="14"/>
+                <line x1="10" y1="8" x2="10" y2="16"/>
+                <line x1="14" y1="8" x2="14" y2="16"/>
+            </svg>
         </div>
-        <div style='font-size:0.9rem; margin-top:8px; color:var(--text-secondary)'>
-            Supports JPG and PNG &nbsp;&middot;&nbsp; Works with real PCBs and dataset images
-        </div>
+        <div class='ag-hero-title'>Upload a PCB image to begin inspection</div>
+        <div class='ag-hero-sub'>Supports JPG &amp; PNG &nbsp;&middot;&nbsp; Real PCBs and dataset images &nbsp;&middot;&nbsp; Dual-engine: YOLO + VLM</div>
     </div>
     """, unsafe_allow_html=True)
+
+    # ── Model Performance Metrics Strip ──────────────────────────────────────
+    st.markdown("<div class='ag-section-label' style='justify-content:center'><span class='ag-section-bar'></span><span class='ag-section-text'>Model Performance</span><span class='ag-section-bar'></span></div>", unsafe_allow_html=True)
+    _sc1, _sc2, _sc3, _sc4 = st.columns(4)
+    with _sc1:
+        st.markdown("""
+        <div class='ag-stat-card'>
+            <div class='ag-stat-value'>73.3%</div>
+            <div class='ag-stat-label'>mAP@50</div>
+            <div class='ag-stat-sub'>Mean avg. precision</div>
+        </div>
+        """, unsafe_allow_html=True)
+    with _sc2:
+        st.markdown("""
+        <div class='ag-stat-card'>
+            <div class='ag-stat-value'>78.9%</div>
+            <div class='ag-stat-label'>F1 Score</div>
+            <div class='ag-stat-sub'>Harmonic mean P/R</div>
+        </div>
+        """, unsafe_allow_html=True)
+    with _sc3:
+        st.markdown("""
+        <div class='ag-stat-card'>
+            <div class='ag-stat-value'>91.8%</div>
+            <div class='ag-stat-label'>Precision</div>
+            <div class='ag-stat-sub'>TP / (TP + FP)</div>
+        </div>
+        """, unsafe_allow_html=True)
+    with _sc4:
+        st.markdown("""
+        <div class='ag-stat-card'>
+            <div class='ag-stat-value'>69.0%</div>
+            <div class='ag-stat-label'>Recall</div>
+            <div class='ag-stat-sub'>TP / (TP + FN)</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("<div style='margin-top:14px'></div>", unsafe_allow_html=True)
+
+    # ── "Try Sample Image" button ─────────────────────────────────────────────
+    _btn_col = st.columns([1, 2, 1])[1]
+    with _btn_col:
+        st.markdown("<div class='ag-btn-primary'>", unsafe_allow_html=True)
+        if st.button("Try a sample defective PCB", use_container_width=True,
+                     help="Load a built-in PCB image with known defects to demo the system",
+                     key="try_sample_btn"):
+            st.session_state['use_sample_image'] = True
+            st.rerun()
+        st.markdown("</div>", unsafe_allow_html=True)
+
+# ── Footer ───────────────────────────────────────────────────────────────────
+st.markdown("<div style='margin-top:8px'></div>", unsafe_allow_html=True)
+st.markdown("""
+<hr style='border-color:var(--border);margin:0 0 12px 0'/>
+<div style='text-align:center;font-size:0.78rem;color:var(--text-muted);padding:0 0 18px 0;
+            font-family:Inter,sans-serif;line-height:1.8'>
+    <span style='color:var(--text-secondary);font-weight:600'>AutoGrade v1.0</span>
+    &nbsp;·&nbsp;
+    Saamarth S, Pratheeksha M R, Aditya Adiga, Aniruddh N, Stuthi Prabhakar
+    &nbsp;·&nbsp;
+    <span style='color:var(--text-secondary)'>RV College of Engineering, Bangalore</span>
+    &nbsp;·&nbsp;
+    EL Project 2025-26
+    &nbsp;·&nbsp;
+    <a href='https://github.com/SaamarthS/AutoGrade-Automatic-PCB-Quality-detection'
+       target='_blank'
+       style='color:var(--accent);text-decoration:none;font-weight:600'>GitHub ↗</a>
+</div>
+""", unsafe_allow_html=True)
