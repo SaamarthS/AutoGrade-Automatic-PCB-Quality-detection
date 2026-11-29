@@ -1573,26 +1573,7 @@ if 'uploader_key' not in st.session_state:
     st.session_state.uploader_key = 0
 if 'camera_key' not in st.session_state:
     st.session_state.camera_key = 0
-if 'use_sample_image' not in st.session_state:
-    st.session_state.use_sample_image = False
-
 image_source = None
-
-# ── Handle "Try Sample Image" session state ──────────────────────────────
-if st.session_state.get('use_sample_image', False):
-    import glob as _glob
-    _sample_dir = os.path.join(os.path.dirname(__file__), 'PCB')
-    _samples = sorted(_glob.glob(os.path.join(_sample_dir, '*.jpg')))
-    if _samples:
-        # Pick the 3rd image (index 2) — gives a good chance of detections
-        _sample_path = _samples[min(2, len(_samples)-1)]
-        with open(_sample_path, 'rb') as _sf:
-            _sample_bytes = _sf.read()
-        image_source = BytesIO(_sample_bytes)
-        image_source.name = os.path.basename(_sample_path)
-        # Reset flag so subsequent reruns don't keep reloading
-        st.session_state.use_sample_image = False
-        st.info(f"🧪 Sample image loaded: `{image_source.name}` — running full inspection…")
 
 with tab_upload:
     uploaded_file = st.file_uploader(
@@ -1680,6 +1661,24 @@ with tab_camera:
 
     if camera_image and image_source is None:
         image_source = camera_image
+
+if image_source is None:
+    sample_options = {
+        "Sample 1 · Wire jumper": "pcb-1.jpg",
+        "Sample 2 · Soldered pin rows": "pcb-2.jpg",
+        "Sample 3 · Exposed traces": "pcb-3.jpg",
+    }
+    selected_sample = st.selectbox("Try a sample PCB", [None, *sample_options],
+                                   format_func=lambda name: name or "Choose a board to inspect")
+    if selected_sample:
+        sample_name = sample_options[selected_sample]
+        sample_path = os.path.join(os.path.dirname(__file__), "samples", sample_name)
+        try:
+            with open(sample_path, "rb") as sample_file:
+                image_source = BytesIO(sample_file.read())
+            image_source.name = sample_name
+        except OSError:
+            st.error("This sample could not be loaded. Choose another board or upload a photo.")
 
 if image_source is not None:
 
@@ -2116,17 +2115,6 @@ else:
         """, unsafe_allow_html=True)
 
     st.markdown("<div style='margin-top:14px'></div>", unsafe_allow_html=True)
-
-    # ── "Try Sample Image" button ─────────────────────────────────────────────
-    _btn_col = st.columns([1, 2, 1])[1]
-    with _btn_col:
-        st.markdown("<div class='ag-btn-primary'>", unsafe_allow_html=True)
-        if st.button("Try a sample defective PCB", use_container_width=True,
-                     help="Load a built-in PCB image with known defects to demo the system",
-                     key="try_sample_btn"):
-            st.session_state['use_sample_image'] = True
-            st.rerun()
-        st.markdown("</div>", unsafe_allow_html=True)
 
 # ── Footer ───────────────────────────────────────────────────────────────────
 st.markdown("<div style='margin-top:8px'></div>", unsafe_allow_html=True)
