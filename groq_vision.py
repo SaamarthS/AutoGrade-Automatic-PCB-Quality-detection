@@ -41,14 +41,7 @@ GROQ_API_KEYS = _load_groq_keys()
 
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 
-# Vision-capable models, tried in order per API key.
-# Llama-4 variants are preferred; legacy 3.2 are fallbacks.
-GROQ_VISION_MODELS = [
-    "meta-llama/llama-4-maverick-17b-128e-instruct",
-    "meta-llama/llama-4-scout-17b-16e-instruct",
-    "llama-3.2-90b-vision-preview",
-    "llama-3.2-11b-vision-preview",
-]
+GROQ_VISION_MODEL = "qwen/qwen3.8-27b"
 
 # ── Solder defect severity weights (PCB engineering judgment) ────────────────
 SOLDER_SEVERITY = {
@@ -82,28 +75,24 @@ def _encode_image(image_path: str) -> str:
         return base64.b64encode(f.read()).decode('utf-8')
 
 
-def _try_models(messages: list, max_tokens: int = 512, temperature: float = 0.0) -> tuple:
-    """
-    Try every (api_key, model) combination until one succeeds.
-    Returns (response_text, model_name_used).
-    Raises RuntimeError if ALL combinations fail.
-    """
-    last_err = None
+def _request_vision(messages: list, max_tokens: int) -> tuple:
+    """Request structured image analysis using the configured Groq keys."""
+    if not GROQ_API_KEYS:
+        raise RuntimeError("Groq vision has no configured API key.")
     for api_key in GROQ_API_KEYS:
-        client = _client(api_key)
-        for model in GROQ_VISION_MODELS:
-            try:
-                resp = client.chat.completions.create(
-                    model=model,
-                    messages=messages,
-                    max_tokens=max_tokens,
-                    temperature=temperature,
-                )
-                return resp.choices[0].message.content, model
-            except Exception as e:
-                last_err = e
-                continue
-    raise RuntimeError(f"All Groq vision models/keys failed. Last error: {last_err}")
+        try:
+            response = _client(api_key).chat.completions.create(
+                model=GROQ_VISION_MODEL,
+                messages=messages,
+                temperature=0.0,
+                response_format={"type": "json_object"},
+                max_completion_tokens=max_tokens,
+                extra_body={"reasoning_effort": "none"},
+            )
+            return response.choices[0].message.content, GROQ_VISION_MODEL
+        except Exception as exc:
+            last_error = exc
+    raise RuntimeError(f"Groq vision request failed: {last_error}") from last_error
 
 
 def _extract_json(text: str) -> dict:
@@ -261,7 +250,7 @@ def is_pcb_image(image_path: str) -> tuple:
     ]
 
     try:
-        content, model_used = _try_models(messages, max_tokens=256, temperature=0.0)
+        content, model_used = _request_vision(messages, max_tokens=512)
         data = _extract_json(content)
         is_pcb     = bool(data.get('is_pcb', True))
         confidence = float(data.get('confidence', 0.0))
@@ -398,7 +387,7 @@ def detect_solder_defects(image_path: str, img_w: int, img_h: int,
     ]
 
     try:
-        content, model_used = _try_models(messages, max_tokens=4096, temperature=0.0)
+        content, model_used = _request_vision(messages, max_tokens=4096)
         data = _extract_json(content)
         raw_defects = data.get('defects', [])
         if not isinstance(raw_defects, list):

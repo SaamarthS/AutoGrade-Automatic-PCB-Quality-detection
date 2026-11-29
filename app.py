@@ -1470,7 +1470,7 @@ with st.sidebar:
     st.markdown("### Preprocessing")
     st.caption("Helps real-world photos look more like training data.")
 
-    use_preprocessing = st.toggle("Enable Preprocessing", value=False,
+    use_preprocessing = st.toggle("Enable Preprocessing", value=True,
                                    help="Applies CLAHE, sharpening and denoising before detection.")
 
     if use_preprocessing:
